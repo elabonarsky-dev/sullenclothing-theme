@@ -1,0 +1,48 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sullen",
+    "theme_version": "1.0.0",
+    "theme_author": "Sullen Art Collective",
+    "theme_documentation_url": "https://sullenclothing.com",
+    "theme_support_url": "https://sullenclothing.com/pages/contact"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Header logo" },
+      { "type": "image_picker", "id": "footer_logo", "label": "Footer logo" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "header", "content": "Brand accents" },
+      { "type": "color", "id": "color_gold", "label": "Gold accent", "default": "#e8a800" },
+      { "type": "color", "id": "color_ink",  "label": "Ink (background)", "default": "#0d0d0d" },
+      { "type": "color", "id": "color_bone", "label": "Bone (foreground)", "default": "#ece6d6" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width (px)", "min": 1200, "max": 1600, "step": 40, "default": 1440 }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "Cart type", "options": [{"value":"drawer","label":"Drawer"},{"value":"page","label":"Page"}], "default":"drawer" },
+      { "type": "checkbox", "id": "enable_skull_points", "label": "Show Skull Points estimate", "default": true }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_facebook",  "label": "Facebook" },
+      { "type": "url", "id": "social_youtube",   "label": "YouTube" },
+      { "type": "url", "id": "social_tiktok",    "label": "TikTok" }
+    ]
+  }
+]

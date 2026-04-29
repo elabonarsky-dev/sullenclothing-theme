@@ -1,0 +1,39 @@
+{%- comment -%} Article template — single post {%- endcomment -%}
+<article class="article">
+  <header class="article__head">
+    <div class="section-head__eyebrow">{{ article.published_at | date: "%b %d, %Y" }}{% if article.tags.size > 0 %} · {{ article.tags | first }}{% endif %}</div>
+    <h1 style="font-size:clamp(40px,6vw,88px);margin:14px 0 10px;">{{ article.title }}</h1>
+    {% if article.author != blank %}<div class="site-footer__meta">By {{ article.author }}</div>{% endif %}
+  </header>
+  {% if article.image %}
+    <div class="article__hero"><img src="{{ article.image | image_url: width: 1800 }}" alt=""></div>
+  {% endif %}
+  <div class="page__rte article__body">{{ article.content }}</div>
+  {% if blog.comments_enabled? and article.comments_enabled? %}
+    <section class="article__comments">
+      <h2 class="section-head__title" style="font-size:24px;">Comments ({{ article.comments_count }})</h2>
+      {% for comment in article.comments %}
+        <div class="article__comment">
+          <div class="product-card__artist">{{ comment.author }} · {{ comment.created_at | date: "%b %d" }}</div>
+          <div style="margin-top:6px;">{{ comment.content }}</div>
+        </div>
+      {% endfor %}
+      {% form 'new_comment', article %}
+        <textarea name="comment[body]" rows="4" placeholder="Leave a comment" required style="width:100%;background:transparent;border:1px solid var(--border);border-radius:4px;padding:12px;color:var(--fg1);font-family:var(--font-body);margin-top:18px;"></textarea>
+        <button type="submit" class="btn btn--primary" style="margin-top:12px;">Post Comment</button>
+      {% endform %}
+    </section>
+  {% endif %}
+</article>
+
+<style>
+.article { max-width:820px; margin:0 auto; padding:40px 32px 96px; }
+.article__head { padding-bottom:24px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+.article__hero { margin:0 -32px 32px; }
+.article__hero img { width:100%; height:auto; display:block; }
+.article__body { font-size:17px; line-height:1.75; }
+.article__comments { margin-top:64px; padding-top:32px; border-top:1px solid var(--border); }
+.article__comment { padding:18px 0; border-bottom:1px solid var(--border); font-family:var(--font-body); color:var(--fg2); font-size:14px; }
+</style>
+
+{% schema %}{ "name": "Article", "settings": [] }{% endschema %}

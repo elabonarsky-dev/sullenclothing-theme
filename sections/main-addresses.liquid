@@ -1,0 +1,60 @@
+<section class="account">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">Account</div>
+      <h1 class="section-head__title">Addresses</h1>
+    </div>
+    <a href="{{ routes.account_url }}" class="section-head__cta">← Account</a>
+  </div>
+  <div class="addresses__grid">
+    {% for address in customer.addresses %}
+      <div class="addresses__card">
+        {% if address == customer.default_address %}<div class="addresses__default">Default</div>{% endif %}
+        <div style="font-family:var(--font-body);color:var(--fg1);line-height:1.65;">{{ address | format_address }}</div>
+        <div class="addresses__actions">
+          <a href="#" onclick="document.getElementById('Edit-{{ address.id }}').style.display='block';return false;">Edit</a>
+          {% form 'customer_address', address %}
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" onclick="return confirm('Remove this address?')">Delete</button>
+          {% endform %}
+        </div>
+        <div id="Edit-{{ address.id }}" style="display:none;margin-top:16px;">
+          {% form 'customer_address', address %}
+            <input type="text" name="address[address1]" value="{{ address.address1 }}" class="account-auth__input" placeholder="Address">
+            <input type="text" name="address[city]" value="{{ address.city }}" class="account-auth__input" placeholder="City" style="margin-top:8px;">
+            <input type="text" name="address[zip]" value="{{ address.zip }}" class="account-auth__input" placeholder="ZIP" style="margin-top:8px;">
+            <button type="submit" class="btn btn--primary" style="margin-top:12px;">Save</button>
+          {% endform %}
+        </div>
+      </div>
+    {% endfor %}
+    <div class="addresses__card addresses__card--new">
+      <div class="product-card__artist" style="margin-bottom:12px;">Add New</div>
+      {% form 'customer_address', customer.new_address %}
+        <input type="text" name="address[first_name]" class="account-auth__input" placeholder="First name">
+        <input type="text" name="address[last_name]" class="account-auth__input" placeholder="Last name" style="margin-top:8px;">
+        <input type="text" name="address[address1]" class="account-auth__input" placeholder="Address" style="margin-top:8px;" required>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <input type="text" name="address[city]" class="account-auth__input" placeholder="City" required>
+          <input type="text" name="address[zip]" class="account-auth__input" placeholder="ZIP" required>
+        </div>
+        <input type="text" name="address[country]" class="account-auth__input" placeholder="Country" style="margin-top:8px;" required>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--fg3);"><input type="checkbox" name="address[default]" value="1"> Set as default</label>
+        <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;margin-top:14px;">Add Address</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+<style>
+.addresses__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; padding:0 32px 80px; max-width:1440px; margin:0 auto; }
+.addresses__card { background:var(--bg-elevated); border:1px solid var(--border); border-radius:4px; padding:24px; position:relative; }
+.addresses__card--new { border-style:dashed; }
+.addresses__default { position:absolute; top:12px; right:12px; font-family:var(--font-condensed); font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold-dim); padding:4px 8px; border-radius:2px; }
+.addresses__actions { display:flex; gap:16px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+.addresses__actions a, .addresses__actions button { font-family:var(--font-condensed); font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--fg3); background:transparent; border:0; cursor:pointer; padding:0; }
+.addresses__actions a:hover { color:var(--gold); }
+.addresses__actions button:hover { color:var(--crimson); }
+</style>
+
+{% schema %}{ "name":"Addresses", "settings":[] }{% endschema %}

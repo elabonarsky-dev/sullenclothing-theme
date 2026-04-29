@@ -1,0 +1,36 @@
+{%- comment -%} Featured collection — section header + 4-up grid {%- endcomment -%}
+{%- assign collection = collections[section.settings.collection] -%}
+<section class="featured-collection">
+  <div class="section-head">
+    <div>
+      {% if section.settings.eyebrow != blank %}<div class="section-head__eyebrow">{{ section.settings.eyebrow }}</div>{% endif %}
+      <h2 class="section-head__title">{{ section.settings.title }}</h2>
+      {% if section.settings.sub != blank %}<p class="section-head__sub">{{ section.settings.sub }}</p>{% endif %}
+    </div>
+    <a href="{{ collection.url | default: '/collections/all' }}" class="section-head__cta">{{ section.settings.cta_label | default: 'Shop All' }} →</a>
+  </div>
+  <div class="product-grid">
+    {% for product in collection.products limit: section.settings.limit %}
+      {% render 'product-card', product: product %}
+    {% else %}
+      {% for i in (1..4) %}
+        <div class="product-card"><div class="product-card__media"></div><div class="product-card__meta"><span class="product-card__artist">Artist</span><span class="product-card__title">Sample Product</span><div class="product-card__price">$—</div></div></div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text",       "id": "eyebrow",   "label": "Eyebrow", "default": "New Drops" },
+    { "type": "text",       "id": "title",     "label": "Title",   "default": "Fresh Off The Press" },
+    { "type": "textarea",   "id": "sub",       "label": "Subcopy", "default": "New flash weekly. Signed, numbered, and yours before anyone else sees them." },
+    { "type": "collection", "id": "collection","label": "Collection" },
+    { "type": "range",      "id": "limit",     "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "text",       "id": "cta_label", "label": "CTA label", "default": "Shop All" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

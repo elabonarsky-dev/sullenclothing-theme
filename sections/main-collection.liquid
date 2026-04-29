@@ -1,0 +1,281 @@
+{%- comment -%} Collection page — supports standard (category) and editorial (capsule) display modes {%- endcomment -%}
+
+{%- assign per_page = section.settings.per_page | default: 24 -%}
+{%- assign is_editorial = false -%}
+{%- if collection.metafields.custom.collection_type.value == 'editorial'
+  or collection.tags contains 'editorial'
+  or collection.tags contains 'capsule'
+-%}
+  {%- assign is_editorial = true -%}
+{%- endif -%}
+
+<section class="collection-page{% if is_editorial %} collection-page--editorial{% endif %}">
+  {%- comment -%} Collection hero {%- endcomment -%}
+  {%- if is_editorial -%}
+    <div class="collection-hero">
+      {%- if collection.image != blank -%}
+        <img
+          class="collection-hero__bg"
+          src="{{ collection.image | image_url: width: 2000 }}"
+          srcset="{{ collection.image | image_url: width: 1000 }} 1000w, {{ collection.image | image_url: width: 2000 }} 2000w"
+          sizes="100vw"
+          alt="{{ collection.title | escape }}"
+          loading="eager"
+        >
+      {%- endif -%}
+      <div class="collection-hero__scrim"></div>
+      <div class="container collection-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{{ collection.title }}</span>
+        </nav>
+        <p class="collection-hero__eyebrow">Capsule</p>
+        <h1 class="collection-hero__title">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="collection-hero__desc">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="container collection-intro">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">{{ collection.title }}</span>
+      </nav>
+      <p class="collection-intro__eyebrow">Collection</p>
+      <h1 class="collection-intro__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-intro__desc">
+          {{ collection.description | strip_html | truncatewords: 35 }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="container collection-body">
+    {%- comment -%} Sidebar filters — hidden for editorial mode, visible for category {%- endcomment -%}
+    {%- unless is_editorial -%}
+      <details class="collection-filters-mobile">
+        <summary class="collection-filters-mobile__summary">Filters</summary>
+        <aside class="collection-filters" aria-label="Product filters">
+          <div class="collection-filters__head">
+            <h2>Filters</h2>
+            <a class="collection-filters__clear" href="{{ collection.url }}">Clear all</a>
+          </div>
+
+          {%- for filter in collection.filters -%}
+            <details class="collection-filters__group" open>
+              <summary>{{ filter.label }}</summary>
+              <div class="collection-filters__values">
+                {%- case filter.type -%}
+                  {%- when 'list' -%}
+                    {%- assign values_class = '' -%}
+                    {%- if filter.label == 'Size' -%}
+                      {%- assign values_class = 'collection-filters__values--sizes' -%}
+                    {%- endif -%}
+                    {%- if filter.label == 'Color' -%}
+                      {%- assign values_class = 'collection-filters__values--colors' -%}
+                    {%- endif -%}
+                    {%- if values_class != '' -%}<div class="{{ values_class }}">{%- endif -%}
+                    {%- for value in filter.values -%}
+                      {%- if filter.label == 'Size' -%}
+                        <label>
+                          <input
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            form="CollectionFiltersForm"
+                            {% if value.active %}
+                              checked
+                            {% endif %}
+                            style="display:none"
+                            onchange="document.getElementById('CollectionFiltersForm').submit()"
+                          >
+                          <span class="size-chip {% if value.active %}is-active{% endif %}">{{ value.label }}</span>
+                        </label>
+                      {%- elsif filter.label == 'Color' -%}
+                        <label class="color-chip {% if value.active %}is-active{% endif %}" title="{{ value.label }}">
+                          <input
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            form="CollectionFiltersForm"
+                            {% if value.active %}
+                              checked
+                            {% endif %}
+                            style="display:none"
+                            onchange="document.getElementById('CollectionFiltersForm').submit()"
+                          >
+                          <span data-color="{{ value.label | downcase }}"></span>
+                        </label>
+                      {%- else -%}
+                        <label class="collection-filters__check">
+                          <input
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            form="CollectionFiltersForm"
+                            {% if value.active %}
+                              checked
+                            {% endif %}
+                            onchange="document.getElementById('CollectionFiltersForm').submit()"
+                          >
+                          <span>{{ value.label }}</span>
+                          <span class="collection-filters__count">{{ value.count }}</span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- if values_class != '' -%}</div>{%- endif -%}
+                  {%- when 'price_range' -%}
+                    <div class="collection-filters__price">
+                      <input
+                        type="number"
+                        name="{{ filter.min_value.param_name }}"
+                        placeholder="Min"
+                        {% if filter.min_value.value != blank %}
+                          value="{{ filter.min_value.value | divided_by: 100 }}"
+                        {% endif %}
+                        form="CollectionFiltersForm"
+                        min="0"
+                      >
+
+                      <input
+                        type="number"
+                        name="{{ filter.max_value.param_name }}"
+                        placeholder="Max"
+                        {% if filter.max_value.value != blank %}
+                          value="{{ filter.max_value.value | divided_by: 100 }}"
+                        {% endif %}
+                        form="CollectionFiltersForm"
+                        min="0"
+                      >
+                    </div>
+                {%- endcase -%}
+              </div>
+            </details>
+          {%- else -%}
+            {%- comment -%} Static fallback filters when Shopify native filters not configured {%- endcomment -%}
+            {%- assign fallback_categories = 'Tees,Hats,Hoodies,Flannels,Jackets,Accessories' | split: ',' -%}
+            {%- assign fallback_sizes = 'XS,S,M,L,XL,2XL,3XL' | split: ',' -%}
+            {%- assign fallback_colors = 'Black,White,Charcoal,Olive,Burgundy,Navy,Sand' | split: ',' -%}
+            <details class="collection-filters__group" open>
+              <summary>Category</summary>
+              <div class="collection-filters__values">
+                {%- for c in fallback_categories -%}
+                  <label class="collection-filters__check"
+                    ><input type="checkbox"> <span>{{ c }}</span></label
+                  >
+                {%- endfor -%}
+              </div>
+            </details>
+            <details class="collection-filters__group" open>
+              <summary>Size</summary>
+              <div class="collection-filters__values collection-filters__values--sizes">
+                {%- for s in fallback_sizes -%}
+                  <button type="button" class="size-chip">{{ s }}</button>
+                {%- endfor -%}
+              </div>
+            </details>
+            <details class="collection-filters__group" open>
+              <summary>Color</summary>
+              <div class="collection-filters__values collection-filters__values--colors">
+                {%- for c in fallback_colors -%}
+                  <button type="button" class="color-chip" title="{{ c }}">
+                    <span data-color="{{ c | downcase }}"></span>
+                  </button>
+                {%- endfor -%}
+              </div>
+            </details>
+            <details class="collection-filters__group" open>
+              <summary>Price</summary>
+              <div class="collection-filters__price">
+                <input type="number" placeholder="Min">
+                <input type="number" placeholder="Max">
+              </div>
+            </details>
+          {%- endfor -%}
+        </aside>
+      </details>
+    {%- endunless -%}
+
+    <main class="collection-main" id="CollectionMain">
+      <div class="collection-main__bar">
+        <span class="collection-main__count">
+          {%- assign count = collection.products_count | default: collection.products.size -%}
+          {{ count }}
+          {% if count == 1 %}product{% else %}products{% endif %}
+        </span>
+        <div class="collection-main__sort">
+          <label
+            >Sort by
+            <select
+              name="sort_by"
+              id="SortBy"
+              data-sort-select
+              onchange="var u=new URL(window.location);u.searchParams.set('sort_by',this.value);window.location=u.toString()"
+            >
+              {%- assign sort_options = 'manual|Featured,best-selling|Best Selling,price-ascending|Price: Low to High,price-descending|Price: High to Low,created-descending|Newest,created-ascending|Oldest'
+                | split: ','
+              -%}
+              {%- for opt in sort_options -%}
+                {%- assign kv = opt | split: '|' -%}
+                <option
+                  value="{{ kv[0] }}"
+                  {% if collection.sort_by == kv[0] %}
+                    selected
+                  {% endif %}
+                >
+                  {{ kv[1] }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <form id="CollectionFiltersForm">
+        {%- paginate collection.products by per_page -%}
+          <div class="collection-grid">
+            {%- for product in collection.products -%}
+              {% render 'product-card', product: product %}
+            {%- else -%}
+              <p style="color:var(--fg3);padding:40px 0;grid-column:1/-1;">
+                No products in this collection yet — check back soon.
+              </p>
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            <nav class="pagination" aria-label="Collection pagination">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}">← Prev</a>
+              {%- endif -%}
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}">{{ part.title }}</a>
+                {%- else -%}
+                  <span class="is-active" aria-current="page">{{ part.title }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}">Next →</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </form>
+    </main>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

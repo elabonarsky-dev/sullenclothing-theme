@@ -1,0 +1,73 @@
+{%- comment -%} The Vault — members-only archive with tier gating {%- endcomment -%}
+<section class="vault-page">
+  <div class="vault-hero">
+    <div class="vault-hero__bg"></div>
+    <div class="vault-hero__scrim"></div>
+    <div class="container vault-hero__inner">
+      <p class="vault-hero__eyebrow"><span class="lock">🔒</span> Members Only</p>
+      <h1 class="vault-hero__title">The <span class="gold">Vault</span></h1>
+      <p class="vault-hero__sub">Archival releases. 1-of-1 originals. Never-restocked drops. Unlock at Collective tier or 500 SAC points.</p>
+      {%- if customer == blank -%}
+        <div class="vault-hero__ctas">
+          <a href="/account/login" class="btn btn--gold">Log In</a>
+          <a href="/account/register" class="btn btn--outline">Join SAC Rewards</a>
+        </div>
+      {%- else -%}
+        <div class="vault-hero__status">
+          <div><strong>{{ customer.metafields.custom.points | default: '0' }}</strong><span>Your Points</span></div>
+          <div><strong>{{ customer.metafields.custom.tier | default: 'Ink' }}</strong><span>Your Tier</span></div>
+          <div><strong>500</strong><span>Vault Unlock</span></div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="container vault-stats">
+    <div><strong>127</strong><span>Archival Pieces</span></div>
+    <div><strong>34</strong><span>1-of-1 Originals</span></div>
+    <div><strong>12</strong><span>Active Drops</span></div>
+    <div><strong>2001–2025</strong><span>Years Archived</span></div>
+  </div>
+
+  <div class="container vault-tabs">
+    {%- assign vaults = 'Current Drops,1-of-1 Originals,Archival Reissues,Sold Out Hall of Fame' | split: ',' -%}
+    {%- for t in vaults -%}
+      <button class="tab {% if forloop.first %}is-active{% endif %}">{{ t }}</button>
+    {%- endfor -%}
+  </div>
+
+  {%- assign vault_coll = collections['the-vault'] -%}
+  <div class="container vault-grid">
+    {%- if vault_coll != blank and vault_coll.products.size > 0 -%}
+      {%- for product in vault_coll.products limit: 12 -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..6) -%}
+        <div class="vault-card vault-card--placeholder">
+          <div class="vault-card__img"></div>
+          <div class="vault-card__body">
+            <span class="vault-card__tag">Archival · 2019</span>
+            <h3>Artist Series: Placeholder</h3>
+            <p>1 of 1 · Signed</p>
+            <span class="vault-card__price">$240</span>
+          </div>
+          <div class="vault-card__lock"><span>🔒</span>Unlock at 500 pts</div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <div class="container vault-how">
+    <h2>How The Vault Works</h2>
+    <div class="vault-how__steps">
+      <div><span class="num">1</span><h3>Join the Collective</h3><p>Create an account and start earning points on every order.</p></div>
+      <div><span class="num">2</span><h3>Earn 500 Points</h3><p>Ten points per dollar spent. Bonus points on Artist Series drops.</p></div>
+      <div><span class="num">3</span><h3>Unlock the Vault</h3><p>Access archival reissues, 1-of-1 originals, and members-only drops.</p></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Vault", "settings": [] }
+{% endschema %}

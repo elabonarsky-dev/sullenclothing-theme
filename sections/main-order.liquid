@@ -1,0 +1,44 @@
+<section class="account">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">Order #{{ order.name }}</div>
+      <h1 class="section-head__title">{{ order.created_at | date: "%B %d, %Y" }}</h1>
+      <p class="section-head__sub">{{ order.financial_status_label }} · {{ order.fulfillment_status_label | default: 'Processing' }}</p>
+    </div>
+    <a href="{{ routes.account_url }}" class="section-head__cta">← All Orders</a>
+  </div>
+
+  <div class="cart-page__grid">
+    <div class="cart-page__lines">
+      <div class="cart-page__head"><span>Item</span><span>Qty</span><span style="text-align:right;">Total</span></div>
+      {% for line in order.line_items %}
+        <div class="cart-page__line">
+          <a href="{{ line.product.url }}" class="cart-page__media">
+            {% if line.image %}<img src="{{ line.image | image_url: width: 200 }}" alt="" width="84" height="112">{% endif %}
+          </a>
+          <div class="cart-page__info">
+            <div class="product-card__artist">{{ line.vendor }}</div>
+            <div class="product-card__title">{{ line.title }}</div>
+          </div>
+          <div class="cart-page__qty" style="justify-content:center;align-items:center;display:flex;font-family:var(--font-body);">×{{ line.quantity }}</div>
+          <div class="cart-page__price">{{ line.final_line_price | money }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <aside class="cart-page__summary">
+      <div class="cart-page__summary-row"><span>Subtotal</span><span>{{ order.subtotal_price | money }}</span></div>
+      <div class="cart-page__summary-row"><span>Shipping</span><span>{{ order.shipping_price | money }}</span></div>
+      <div class="cart-page__summary-row"><span>Tax</span><span>{{ order.tax_price | money }}</span></div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;">
+      <div class="cart-page__summary-row cart-page__summary-row--total"><span>Total</span><span>{{ order.total_price | money }}</span></div>
+      {% if order.shipping_address %}
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+          <div class="product-card__artist" style="margin-bottom:8px;">Shipping to</div>
+          <div style="font-family:var(--font-body);font-size:14px;color:var(--fg1);line-height:1.6;">{{ order.shipping_address | format_address }}</div>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% schema %}{ "name":"Order", "settings":[] }{% endschema %}

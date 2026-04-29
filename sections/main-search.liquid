@@ -1,0 +1,55 @@
+{%- comment -%} Search template — input + results grid {%- endcomment -%}
+<section class="search">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">Search</div>
+      <h1 class="section-head__title">{% if search.performed %}"{{ search.terms }}"{% else %}Find It{% endif %}</h1>
+      {% if search.performed %}<p class="section-head__sub">{{ search.results_count }} results</p>{% endif %}
+    </div>
+  </div>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Artist, product, style…" class="search__input" autofocus>
+    <input type="hidden" name="type" value="product,article,page">
+    <button type="submit" class="btn btn--primary">Search</button>
+  </form>
+  {% paginate search.results by 24 %}
+    {% if search.performed and search.results_count > 0 %}
+      <div class="product-grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% else %}
+            <a href="{{ item.url }}" class="product-card">
+              <div class="product-card__media" style="display:flex;align-items:center;justify-content:center;font-family:var(--font-hudson);font-size:28px;color:rgba(236,230,214,0.15);text-transform:uppercase;text-align:center;padding:24px;">{{ item.title | truncate: 40 }}</div>
+              <div class="product-card__meta">
+                <span class="product-card__artist">{{ item.object_type | capitalize }}</span>
+                <span class="product-card__title">{{ item.title }}</span>
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}
+        <div style="display:flex;justify-content:center;gap:12px;padding:24px 32px 64px;">
+          {% if paginate.previous %}<a class="btn btn--outline" href="{{ paginate.previous.url }}">← Prev</a>{% endif %}
+          {% if paginate.next %}<a class="btn btn--outline" href="{{ paginate.next.url }}">Next →</a>{% endif %}
+        </div>
+      {% endif %}
+    {% elsif search.performed %}
+      <div style="text-align:center;padding:80px 20px;color:var(--fg3);">
+        <p>No results for "<span style="color:var(--fg1);">{{ search.terms }}</span>". Try an artist name, capsule, or tag.</p>
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+<style>
+.search { max-width:1440px; margin:0 auto; padding:0 32px 80px; }
+.search__form { display:flex; gap:12px; padding:0 32px 24px; max-width:720px; margin:0 auto; }
+.search__input { flex:1; background:transparent; border:1px solid var(--border); color:var(--fg1); font-family:var(--font-body); font-size:16px; padding:14px 18px; border-radius:4px; }
+.search__input:focus { outline:0; border-color:var(--gold); }
+</style>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

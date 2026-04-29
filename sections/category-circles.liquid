@@ -1,0 +1,46 @@
+{%- comment -%} Circular category pills (Artist Series / Cherubs / Angels / etc.) {%- endcomment -%}
+<section class="category-circles">
+  <div class="container">
+    <div class="category-circles__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url }}" class="cat-circle">
+            <div class="cat-circle__img">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 300 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+              {%- endif -%}
+            </div>
+            <span class="cat-circle__label">{{ block.settings.title }}</span>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign def = 'Artist Series|/collections/artist-series|https://cdn.shopify.com/s/files/1/1096/0120/files/MXN08964.webp?v=1769161562,Cherubs|/collections/cherubs-capsule|https://www.sullenclothing.com/cdn/shop/files/SEE-NO-EVIL-LIFSTYLE.jpg?v=1771879776,Angels|/pages/sullen-angels|https://www.sullenclothing.com/cdn/shop/files/SINCE-BIRTH-LIFESTYLE.jpg?v=1771881040,Bro-oks|/collections/bro-oks|https://www.sullenclothing.com/cdn/shop/files/vs-evil-lifestyle.jpg?v=1771879603,Timeless|/collections/sullen-logo-tees|https://www.sullenclothing.com/cdn/shop/files/The_Classic_Black_Tee_-_-9442.jpg?v=1771759702,Sullen Badge|/collections/sullen-badge|https://www.sullenclothing.com/cdn/shop/files/keepers-lifestyle.jpg?v=1772765792' | split: ',' -%}
+        {%- for row in def -%}
+          {%- assign p = row | split: '|' -%}
+          <a href="{{ p[1] }}" class="cat-circle">
+            <div class="cat-circle__img"><img src="{{ p[2] }}&width=300" alt="{{ p[0] }}" loading="lazy"></div>
+            <span class="cat-circle__label">{{ p[0] }}</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category Circles",
+  "blocks": [
+    {
+      "type": "cat",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Label" },
+        { "type": "url", "id": "url", "label": "URL" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Category Circles" }]
+}
+{% endschema %}

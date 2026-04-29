@@ -1,0 +1,15 @@
+<section style="max-width:640px;margin:0 auto;padding:48px 32px;text-align:center;">
+  <div class="hero__eyebrow" style="color:var(--gold);">Gift Card</div>
+  <h1 style="font-size:44px;margin:12px 0 10px;">{{ gift_card.balance | money }}</h1>
+  <p style="color:var(--fg3);">{{ gift_card.initial_value | money }} initial value · Expires {% if gift_card.expires_on %}{{ gift_card.expires_on | date: "%b %d, %Y" }}{% else %}never{% endif %}</p>
+
+  <div style="margin:36px auto;max-width:420px;background:var(--bg-elevated);border:1px solid var(--gold-dim);border-radius:4px;padding:32px;">
+    <img src="{{ 'sullen-badge-email.png' | asset_url }}" width="96" height="96" alt="" style="margin-bottom:16px;">
+    <div style="font-family:var(--font-hudson);letter-spacing:0.3em;color:var(--gold);font-size:20px;margin-top:20px;word-break:break-all;">{{ gift_card.code | format_code }}</div>
+  </div>
+
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a href="{{ gift_card.pass_url }}" class="btn btn--outline">Add to Apple Wallet</a>
+    <a href="javascript:window.print();" class="btn btn--primary">Print</a>
+  </div>
+</section>

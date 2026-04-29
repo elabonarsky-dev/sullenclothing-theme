@@ -1,0 +1,52 @@
+{%- comment -%} Product card: image (with hover flip to back), title, artist, price + badges + quick add {%- endcomment -%}
+{%- assign card = card_variant | default: 'default' -%}
+{%- assign badge = product.metafields.custom.badge -%}
+<article class="product-card product-card--{{ card }}" data-product-card>
+  <a href="{{ product.url }}" class="product-card__media">
+    {%- if product.featured_image != blank -%}
+      <img class="product-card__img product-card__img--front"
+           src="{{ product.featured_image | image_url: width: 600 }}"
+           alt="{{ product.featured_image.alt | escape | default: product.title }}"
+           loading="lazy">
+      {%- if product.images[1] != blank -%}
+        <img class="product-card__img product-card__img--back"
+             src="{{ product.images[1] | image_url: width: 600 }}"
+             alt=""
+             loading="lazy">
+      {%- endif -%}
+    {%- else -%}
+      <div class="product-card__placeholder"></div>
+    {%- endif -%}
+    {%- if product.compare_at_price > product.price -%}
+      <span class="product-card__badge product-card__badge--sale">Sale</span>
+    {%- elsif badge != blank -%}
+      <span class="product-card__badge">{{ badge }}</span>
+    {%- elsif product.tags contains 'new' -%}
+      <span class="product-card__badge">New</span>
+    {%- endif -%}
+    <button type="button" class="product-card__wish" aria-label="Add to wishlist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+  </a>
+  <div class="product-card__body">
+    {%- if product.vendor != blank and product.vendor != 'Sullen' -%}
+      <p class="product-card__artist">{{ product.vendor }}</p>
+    {%- endif -%}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <div class="product-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="product-card__price-sale">{{ product.price | money }}</span>
+        <span class="product-card__price-was">{{ product.compare_at_price | money }}</span>
+      {%- else -%}
+        <span>{{ product.price | money }}</span>
+      {%- endif -%}
+    </div>
+    {%- if product.variants.size > 1 -%}
+      <div class="product-card__swatches">
+        {%- for v in product.variants limit: 5 -%}
+          <span class="product-card__swatch" title="{{ v.title }}"></span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

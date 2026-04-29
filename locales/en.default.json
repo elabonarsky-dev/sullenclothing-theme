@@ -1,0 +1,34 @@
+{
+  "general": {
+    "meta": {
+      "colors": {
+        "accent_1": "Gold",
+        "accent_2": "Bone"
+      }
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out"
+    },
+    "product_card": {
+      "sale_badge": "{{ percent }}% Off"
+    }
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Cart is empty",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "remove": "Remove"
+  },
+  "customer": {
+    "login": "Log In",
+    "register": "Create Account",
+    "account": "Account",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "sign_out": "Sign Out"
+  }
+}

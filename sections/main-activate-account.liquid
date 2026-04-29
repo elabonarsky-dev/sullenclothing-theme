@@ -1,0 +1,17 @@
+<section class="account-auth">
+  <div class="account-auth__card">
+    <div class="hero__eyebrow" style="color:var(--gold);text-align:center;">Welcome Back</div>
+    <h1 style="font-size:32px;margin:12px 0 20px;text-align:center;">Activate Account</h1>
+    <p style="text-align:center;font-size:13px;color:var(--fg3);margin-bottom:20px;">Set a password to finish activating.</p>
+    {% form 'activate_customer_password' %}
+      {{ form.errors | default_errors }}
+      <label class="account-auth__label">Password</label>
+      <input type="password" name="customer[password]" required class="account-auth__input">
+      <label class="account-auth__label">Confirm</label>
+      <input type="password" name="customer[password_confirmation]" required class="account-auth__input">
+      <button type="submit" class="btn btn--primary" style="width:100%;margin-top:18px;">Activate Account</button>
+      <button type="submit" name="decline" value="1" style="width:100%;margin-top:10px;background:transparent;border:0;color:var(--fg3);font-family:var(--font-condensed);font-size:11px;letter-spacing:0.25em;text-transform:uppercase;cursor:pointer;">Decline Invitation</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}{ "name":"Activate", "settings":[] }{% endschema %}

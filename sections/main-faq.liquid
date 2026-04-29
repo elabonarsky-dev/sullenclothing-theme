@@ -1,0 +1,72 @@
+{%- comment -%} FAQ — searchable accordion grouped by category {%- endcomment -%}
+<section class="faq-page">
+  <div class="faq-hero">
+    <div class="container">
+      <p class="faq-hero__eyebrow">Help Center</p>
+      <h1 class="faq-hero__title">Frequently Asked Questions</h1>
+      <div class="faq-hero__search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="Search for answers..." data-faq-search>
+      </div>
+    </div>
+  </div>
+
+  <div class="container faq-body">
+    <nav class="faq-nav">
+      <a href="#orders" class="is-active">Orders & Shipping</a>
+      <a href="#returns">Returns & Exchanges</a>
+      <a href="#products">Products & Sizing</a>
+      <a href="#account">Account & Rewards</a>
+      <a href="#artists">Artists & Collabs</a>
+      <a href="#vault">The Vault</a>
+    </nav>
+
+    <div class="faq-content">
+      {%- assign groups = 'orders|Orders & Shipping,returns|Returns & Exchanges,products|Products & Sizing,account|Account & Rewards,artists|Artists & Collabs,vault|The Vault' | split: ',' -%}
+      {%- for group in groups -%}
+        {%- assign gp = group | split: '|' -%}
+        <section id="{{ gp[0] }}" class="faq-group">
+          <h2>{{ gp[1] }}</h2>
+
+          {%- case gp[0] -%}
+            {%- when 'orders' -%}
+              {%- assign qs = 'When will my order ship?|Orders placed before 2PM PST Mon–Fri ship same day. Otherwise next business day. You will receive a tracking email once it leaves our warehouse.,Do you ship internationally?|Yes — we ship to 40+ countries. Duties and taxes are calculated at checkout for most destinations.,How much is shipping?|Free standard shipping on US orders over $100. Under $100: flat $7.95. International calculated at checkout.,Can I change my address after ordering?|Reach out to support@sullenclothing.com within 1 hour of placing the order. Once it has shipped we cannot redirect.' | split: ',' -%}
+            {%- when 'returns' -%}
+              {%- assign qs = 'What is your return policy?|60 days from delivery. Items must be unworn, unwashed, with tags attached. Start a return at /pages/returns.,How long do refunds take?|Once we receive the return, refunds are issued to the original payment method within 3–5 business days.,Can I exchange for a different size?|Yes — our returns portal supports direct size exchanges at no extra shipping cost.,Are sale items final?|Items marked "Final Sale" are not eligible for return or exchange.' | split: ',' -%}
+            {%- when 'products' -%}
+              {%- assign qs = 'What is the difference between Standard, Premium and 1-Ton Tees?|Standard: 5.3oz classic fit. Premium: 6.5oz ringspun, slightly tailored. 1-Ton: 7.8oz heavyweight with an oversized cut.,Do your shirts shrink?|All our tees are pre-shrunk. Expect less than 3% shrinkage if you tumble dry low.,How do I wash Artist Series prints?|Turn inside out, cold water, tumble low. Avoid bleach and direct iron on print.' | split: ',' -%}
+            {%- when 'account' -%}
+              {%- assign qs = 'How does SAC Rewards work?|Earn 10 points per $1. Unlock tiers (Ink, Collective, Vault). Redeem for discounts, exclusive drops, and archival access.,I forgot my password|Use the "Forgot Password" link on the login page. A reset link will be emailed within 2 minutes.' | split: ',' -%}
+            {%- when 'artists' -%}
+              {%- assign qs = 'How do I become a Sullen artist?|Submit your portfolio via /pages/artist-submission. We review every submission; expect a reply within 30 days.,Do artists earn royalties?|Yes — every Artist Series collaboration is revenue-share. We believe in paying artists what their work is worth.' | split: ',' -%}
+            {%- when 'vault' -%}
+              {%- assign qs = 'What is the Vault?|A members-only archive of previous-season, 1-of-1, and never-restocked drops. Unlocks at 500 SAC points or Collective tier.,Are Vault items refundable?|Vault items are final sale due to limited availability.' | split: ',' -%}
+          {%- endcase -%}
+
+          <div class="faq-list">
+            {%- for q in qs -%}
+              {%- assign pair = q | split: '|' -%}
+              <details class="faq-item">
+                <summary>
+                  <span>{{ pair[0] }}</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="faq-item__body"><p>{{ pair[1] }}</p></div>
+              </details>
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endfor -%}
+
+      <div class="faq-cta">
+        <h3>Still have questions?</h3>
+        <p>Our support team replies within 24 hours, Mon–Fri.</p>
+        <a href="/pages/support" class="btn btn--gold">Contact Support</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "FAQ", "settings": [] }
+{% endschema %}

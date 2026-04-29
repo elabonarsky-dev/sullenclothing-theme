@@ -1,0 +1,83 @@
+{%- comment -%} Artist rail — horizontal scrolling artist avatars w/ hover lift {%- endcomment -%}
+<section class="artist-rail">
+  <div class="container">
+    <div class="artist-rail__head">
+      <div>
+        <p class="artist-rail__eyebrow">{{ section.settings.eyebrow | default: 'The Artists' }}</p>
+        <h2 class="artist-rail__title">
+          {{ section.settings.title_a | default: 'Meet The' }}
+          <span class="gold">{{ section.settings.title_b | default: 'Collective' }}</span>
+        </h2>
+      </div>
+      <a href="{{ section.settings.view_all_url | default: '/pages/artists' }}" class="artist-rail__viewall"
+        >View All Artists
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="artist-rail__scroll" data-row-scroll>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url | default: '/pages/artists' }}" class="artist-card">
+            <div class="artist-card__img">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 400 }}"
+                  alt="{{ block.settings.name | escape }}"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+            <div class="artist-card__meta">
+              <h3>{{ block.settings.name }}</h3>
+              <p>{{ block.settings.location }}</p>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign def = 'Lasty Tattooer|Los Angeles, CA|https://cdn.shopify.com/s/files/1/1096/0120/files/LASTY.jpg||Zach Goldin|New York, NY|https://cdn.shopify.com/s/files/1/1096/0120/files/ZACH_GOLDIN.jpg||Secrete Angel|Miami, FL|https://cdn.shopify.com/s/files/1/1096/0120/files/SECRETE_ANGEL.jpg||Dillon Forte|Austin, TX|https://cdn.shopify.com/s/files/1/1096/0120/files/DILLION_FORTE.jpg||Big Gus|Pasadena, CA|https://cdn.shopify.com/s/files/1/1096/0120/files/BIG_GUS.jpg||Teresa Sharpe|Modesto, CA|https://cdn.shopify.com/s/files/1/1096/0120/files/TERESA_SHARPE.jpg'
+          | split: '||'
+        -%}
+        {%- for row in def -%}
+          {%- assign p = row | split: '|' -%}
+          <a href="/pages/artists" class="artist-card">
+            <div class="artist-card__img">
+              <img src="{{ p[2] }}" alt="{{ p[0] }}" loading="lazy">
+            </div>
+            <div class="artist-card__meta">
+              <h3>{{ p[0] }}</h3>
+              <p>{{ p[1] }}</p>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Artist Rail",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Artists" },
+    { "type": "text", "id": "title_a", "label": "Title (white)", "default": "Meet The" },
+    { "type": "text", "id": "title_b", "label": "Title (gold)", "default": "Collective" },
+    { "type": "url", "id": "view_all_url", "label": "View all URL" }
+  ],
+  "blocks": [
+    {
+      "type": "artist",
+      "name": "Artist",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "location", "label": "Location" },
+        { "type": "image_picker", "id": "image", "label": "Portrait" },
+        { "type": "url", "id": "url", "label": "Profile URL" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Artist Rail" }]
+}
+{% endschema %}

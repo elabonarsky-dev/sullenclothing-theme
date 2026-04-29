@@ -1,0 +1,59 @@
+{%- comment -%} Horizontal scrolling collections rail (rounded rectangles) {%- endcomment -%}
+<section class="collections-row">
+  <div class="container">
+    <div class="collections-row__head">
+      <h2 class="collections-row__title">
+        {{ section.settings.heading_a | default: 'Explore' }}
+        <span class="muted">{{ section.settings.heading_b | default: 'Our Collections' }}</span>
+      </h2>
+      <button class="collections-row__nudge" data-row-nudge aria-label="Scroll">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="collections-row__scroll" data-row-scroll>
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url }}" class="collections-row__card">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {%- endif -%}
+            <div class="collections-row__grad"></div>
+            <span class="collections-row__label">{{ block.settings.title }}</span>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign def = 'Tees|/collections/tees|https://cdn.shopify.com/s/files/1/1096/0120/files/MXN08964.webp?v=1769161562,Headwear|/collections/hats|https://cdn.shopify.com/s/files/1/1096/0120/files/hats_1a0401e2-1e78-4311-b66e-d3ab6799a3b8.jpg?v=1765855462,Sweatshirts|/collections/fleece|https://cdn.shopify.com/s/files/1/1096/0120/files/collections_sweatshirts.jpg?v=1753213597,Flannels|/collections/flannels|https://cdn.shopify.com/s/files/1/1096/0120/files/MXN05845_953e7b91-7dd7-4266-8c2c-346c34491e00.jpg?v=1764717187,Sale|/collections/sale|https://cdn.shopify.com/s/files/1/1096/0120/files/DSC04202.jpg?v=1764720036,Accessories|/collections/accessories|https://cdn.shopify.com/s/files/1/1096/0120/files/MXN06534_f6006377-6c15-437a-8715-26be4261f118.jpg?v=1762303144,Backpacks|/collections/bags|https://cdn.shopify.com/s/files/1/1096/0120/files/DSC08281.jpg?v=1764716736,Outerwear|/collections/jackets|https://cdn.shopify.com/s/files/1/1096/0120/files/MXN05015.jpg?v=1764720583' | split: ',' -%}
+        {%- for row in def -%}
+          {%- assign p = row | split: '|' -%}
+          <a href="{{ p[1] }}" class="collections-row__card">
+            <img src="{{ p[2] }}&width=400" alt="{{ p[0] }}" loading="lazy">
+            <div class="collections-row__grad"></div>
+            <span class="collections-row__label">{{ p[0] }}</span>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections Row",
+  "settings": [
+    { "type": "text", "id": "heading_a", "label": "Heading (accent)", "default": "Explore" },
+    { "type": "text", "id": "heading_b", "label": "Heading (muted)", "default": "Our Collections" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "url", "label": "URL" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collections Row" }]
+}
+{% endschema %}

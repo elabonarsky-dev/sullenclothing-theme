@@ -1,0 +1,117 @@
+{%- comment -%} About / Our Story — brand history w/ large imagery, artist quote, timeline, values {%- endcomment -%}
+<section class="about-page">
+  <div class="about-hero">
+    {%- if section.settings.hero_image != blank -%}
+      <img class="about-hero__bg" src="{{ section.settings.hero_image | image_url: width: 2400 }}" alt="">
+    {%- else -%}
+      <img class="about-hero__bg" src="https://cdn.shopify.com/s/files/1/1096/0120/files/MXN05015.jpg?v=1764720583&width=2400" alt="">
+    {%- endif -%}
+    <div class="about-hero__scrim"></div>
+    <div class="container about-hero__inner">
+      <p class="about-hero__eyebrow">{{ section.settings.hero_eyebrow | default: 'Est. 2001 · Los Angeles' }}</p>
+      <h1 class="about-hero__title">{{ section.settings.hero_title | default: 'Art. Culture. Lifestyle.' }}</h1>
+      <p class="about-hero__sub">{{ section.settings.hero_sub | default: 'Born in a Huntington Beach garage. Built by tattoo artists, for the people who wear their culture.' }}</p>
+    </div>
+  </div>
+
+  <div class="container about-intro">
+    <div class="about-intro__col">
+      <h2>{{ section.settings.intro_title | default: 'Built by the Collective' }}</h2>
+      <div class="about-intro__body">
+        {{ section.settings.intro_body | default: "<p>Sullen Art Collective was founded by a group of tattoo artists who believed clothing should be an extension of the work on skin. Since 2001, we have worked with over 200 artists across five continents to translate ink into fabric.</p><p>Every piece starts as an original work. Every piece passes through an artist's hands before it reaches yours.</p>" }}
+      </div>
+    </div>
+    <div class="about-intro__img">
+      {%- if section.settings.intro_image != blank -%}
+        <img src="{{ section.settings.intro_image | image_url: width: 900 }}" alt="">
+      {%- else -%}
+        <img src="https://cdn.shopify.com/s/files/1/1096/0120/files/MXN08964.webp?v=1769161562&width=900" alt="">
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="about-quote">
+    <div class="container">
+      <blockquote>
+        <p>"{{ section.settings.quote_text | default: "We don't make clothing for a trend. We make it for the people who live the art every day." }}"</p>
+        <cite>— {{ section.settings.quote_author | default: 'Ryan Smith, Founder' }}</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="container about-timeline">
+    <h2>The Journey</h2>
+    <div class="about-timeline__rail">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'milestone' -%}
+          <div class="about-milestone">
+            <span class="about-milestone__year">{{ block.settings.year }}</span>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.body }}</p>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        {%- assign ms = '2001|Founded|Four tattoo artists. One Huntington Beach garage. Hand-printed runs of 12.,2008|First Artist Series|Partnered with Nikko Hurtado on our first limited-edition collaboration.,2014|Opened the Flagship|Moved into our first standalone retail space in Santa Ana.,2020|Global Collective|Grew to over 100 contributing artists across 15 countries.,2025|The Vault|Launched the members-only archive and rewards program.' | split: ',' -%}
+        {%- for row in ms -%}
+          {%- assign p = row | split: '|' -%}
+          <div class="about-milestone">
+            <span class="about-milestone__year">{{ p[0] }}</span>
+            <h3>{{ p[1] }}</h3>
+            <p>{{ p[2] }}</p>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="about-values">
+    <div class="container">
+      <h2>What We Stand For</h2>
+      <div class="about-values__grid">
+        <div class="about-value">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <h3>Artist First</h3>
+          <p>Every design starts with an artist. Every collaboration is a fair, transparent partnership.</p>
+        </div>
+        <div class="about-value">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3>Quality over Quantity</h3>
+          <p>Heavyweight cotton. Tight-tolerance prints. Pieces built to outlast trend cycles.</p>
+        </div>
+        <div class="about-value">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <h3>Culture Forward</h3>
+          <p>We don't chase trends. We document the tattoo, low-brow, and street-art movements as they happen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Hero eyebrow" },
+    { "type": "text", "id": "hero_title", "label": "Hero title" },
+    { "type": "text", "id": "hero_sub", "label": "Hero subtitle" },
+    { "type": "text", "id": "intro_title", "label": "Intro title" },
+    { "type": "richtext", "id": "intro_body", "label": "Intro body" },
+    { "type": "image_picker", "id": "intro_image", "label": "Intro image" },
+    { "type": "text", "id": "quote_text", "label": "Quote" },
+    { "type": "text", "id": "quote_author", "label": "Quote author" }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Timeline milestone",
+      "settings": [
+        { "type": "text", "id": "year", "label": "Year" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "body", "label": "Body" }
+      ]
+    }
+  ]
+}
+{% endschema %}

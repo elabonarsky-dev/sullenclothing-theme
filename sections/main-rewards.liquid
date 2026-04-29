@@ -1,0 +1,93 @@
+{%- comment -%} SAC Rewards — tier ladder, earn/redeem, member perks {%- endcomment -%}
+<section class="rewards-page">
+  <div class="rewards-hero">
+    <div class="rewards-hero__bg"></div>
+    <div class="container rewards-hero__inner">
+      <p class="rewards-hero__eyebrow">Sullen Art Collective</p>
+      <h1 class="rewards-hero__title">SAC <span class="gold">Rewards</span></h1>
+      <p class="rewards-hero__sub">Earn points. Unlock tiers. Access the Vault. Every purchase counts.</p>
+      {%- if customer == blank -%}
+        <div class="rewards-hero__ctas">
+          <a href="/account/register" class="btn btn--gold">Join Free</a>
+          <a href="/account/login" class="btn btn--outline">Already a member? Log in</a>
+        </div>
+      {%- else -%}
+        <div class="rewards-hero__card">
+          <div class="rewards-hero__card-row">
+            <div><span>Your Tier</span><strong>{{ customer.metafields.custom.tier | default: 'Ink' }}</strong></div>
+            <div><span>Points Balance</span><strong>{{ customer.metafields.custom.points | default: '0' }}</strong></div>
+            <div><span>Next Tier</span><strong>{{ customer.metafields.custom.next_tier | default: '500 pts to Collective' }}</strong></div>
+          </div>
+          <div class="rewards-progress"><div class="rewards-progress__fill" style="width: {{ customer.metafields.custom.progress_pct | default: 20 }}%"></div></div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="container rewards-tiers">
+    <h2>The Tiers</h2>
+    <div class="rewards-tiers__grid">
+      <div class="tier-card">
+        <span class="tier-card__badge">Tier 1</span>
+        <h3>Ink</h3>
+        <p class="tier-card__req">0–499 pts</p>
+        <ul>
+          <li>10 pts per $1</li>
+          <li>Birthday bonus</li>
+          <li>Early access to sales</li>
+          <li>Free shipping $100+</li>
+        </ul>
+      </div>
+      <div class="tier-card tier-card--featured">
+        <span class="tier-card__badge">Tier 2</span>
+        <h3>Collective</h3>
+        <p class="tier-card__req">500–1499 pts</p>
+        <ul>
+          <li>15 pts per $1</li>
+          <li>Vault access unlocked</li>
+          <li>48h early access on drops</li>
+          <li>Free shipping on all orders</li>
+          <li>Exclusive capsule invites</li>
+        </ul>
+      </div>
+      <div class="tier-card tier-card--vault">
+        <span class="tier-card__badge">Tier 3</span>
+        <h3>Vault</h3>
+        <p class="tier-card__req">1500+ pts</p>
+        <ul>
+          <li>20 pts per $1</li>
+          <li>1-of-1 allocations</li>
+          <li>Artist meet & greet invites</li>
+          <li>Personal stylist access</li>
+          <li>Annual gift drop</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container rewards-earn">
+    <h2>Ways to Earn</h2>
+    <div class="rewards-earn__grid">
+      {%- assign earn = 'Place an Order|10 pts per $1,Create an Account|+50 pts,Refer a Friend|+500 pts each,Follow on Instagram|+25 pts,Write a Review|+100 pts,Celebrate Your Birthday|+200 pts' | split: ',' -%}
+      {%- for e in earn -%}
+        {%- assign p = e | split: '|' -%}
+        <div class="earn-card"><h3>{{ p[0] }}</h3><p>{{ p[1] }}</p></div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="container rewards-redeem">
+    <h2>Ways to Redeem</h2>
+    <div class="rewards-redeem__grid">
+      {%- assign red = '100 pts|$5 off,250 pts|$15 off,500 pts|$35 off + Vault unlock,1000 pts|$75 off,2500 pts|1-of-1 allocation' | split: ',' -%}
+      {%- for r in red -%}
+        {%- assign p = r | split: '|' -%}
+        <div class="redeem-card"><strong>{{ p[0] }}</strong><p>{{ p[1] }}</p></div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Rewards", "settings": [] }
+{% endschema %}

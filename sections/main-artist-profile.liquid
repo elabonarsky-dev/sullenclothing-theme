@@ -1,0 +1,127 @@
+{%- comment -%} Artist Profile — hero, bio, products, process, social {%- endcomment -%}
+{%- comment -%} Look up artist by page handle in the auto-generated dataset {%- endcomment -%}
+{%- render 'artist-profiles-data' -%}
+{%- assign matched_row = '' -%}
+{%- assign match_slug = page.handle | default: section.settings.slug -%}
+{%- for row in all_artist_profiles -%}
+  {%- assign p = row | split: '|' -%}
+  {%- if p[1] == match_slug -%}{%- assign matched_row = row -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if matched_row != '' -%}
+  {%- assign mp = matched_row | split: '|' -%}
+  {%- assign m_name = mp[0] -%}
+  {%- assign m_slug = mp[1] -%}
+  {%- assign m_loc = mp[2] -%}
+  {%- assign m_style = mp[3] -%}
+  {%- assign m_bio = mp[4] | replace: '&#124;', '|' -%}
+{%- endif -%}
+
+<section class="artist-profile">
+  {%- assign name = section.settings.name | default: m_name | default: page.title -%}
+  <div class="artist-profile__hero">
+    {%- if section.settings.cover != blank -%}
+      <img class="artist-profile__cover" src="{{ section.settings.cover | image_url: width: 2400 }}" alt="">
+    {%- else -%}
+      <img class="artist-profile__cover" src="https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-LASTY-TATTOOER.jpg?v=1773697393&width=2400" alt="">
+    {%- endif -%}
+    <div class="artist-profile__scrim"></div>
+    <div class="container artist-profile__hero-inner">
+      <a href="/pages/artists" class="artist-profile__back">← All Artists</a>
+      <div class="artist-profile__id">
+        <div class="artist-profile__avatar">
+          {%- if section.settings.avatar != blank -%}
+            <img src="{{ section.settings.avatar | image_url: width: 300 }}" alt="{{ name }}">
+          {%- endif -%}
+        </div>
+        <div>
+          <p class="artist-profile__eyebrow">{{ section.settings.style | default: m_style | default: 'Custom' }}{% if m_loc != blank or section.settings.location != blank %} · {{ section.settings.location | default: m_loc }}{% endif %}</p>
+          <h1 class="artist-profile__title">{{ name }}</h1>
+          <div class="artist-profile__social">
+            {%- if section.settings.ig != blank -%}<a href="{{ section.settings.ig }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+            {%- if section.settings.site != blank -%}<a href="{{ section.settings.site }}" target="_blank" rel="noopener">Website</a>{%- endif -%}
+            {%- if section.settings.shop != blank -%}<a href="{{ section.settings.shop }}">Shop Collection</a>{%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container artist-profile__body">
+    <div class="artist-profile__bio">
+      <h2>About</h2>
+      <div class="rte">{% if section.settings.bio != blank %}{{ section.settings.bio }}{% elsif m_bio != blank %}{{ m_bio }}{% else %}<p>A longtime contributor to the Sullen catalog. Full bio coming soon.</p>{% endif %}</div>
+      <dl class="artist-profile__meta">
+        <div><dt>Years Tattooing</dt><dd>{{ section.settings.years | default: '15+' }}</dd></div>
+        <div><dt>Style</dt><dd>{{ section.settings.style | default: m_style | default: 'Custom' }}</dd></div>
+        <div><dt>Studio</dt><dd>{{ section.settings.studio | default: 'Black Anchor Collective' }}</dd></div>
+        <div><dt>Collabs with Sullen</dt><dd>{{ section.settings.collab_count | default: '4' }}</dd></div>
+      </dl>
+    </div>
+    <aside class="artist-profile__portfolio">
+      <h3>Portfolio</h3>
+      <div class="artist-profile__portfolio-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'work' and block.settings.image != blank -%}
+            <a href="{{ block.settings.image | image_url: width: 1400 }}" class="portfolio-tile" target="_blank" rel="noopener">
+              <img src="{{ block.settings.image | image_url: width: 500 }}" alt="" loading="lazy">
+            </a>
+          {%- endif -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            <div class="portfolio-tile portfolio-tile--placeholder"></div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </aside>
+  </div>
+
+  {%- assign artist_handle = section.settings.collection_handle | default: 'artist-series' -%}
+  {%- assign artist_coll = collections[artist_handle] -%}
+  {%- if artist_coll != blank and artist_coll.products.size > 0 -%}
+    <div class="container artist-profile__shop">
+      <div class="artist-profile__shop-head">
+        <h2>Shop the Capsule</h2>
+        <a href="{{ artist_coll.url }}">View All →</a>
+      </div>
+      <div class="artist-profile__shop-grid">
+        {%- for product in artist_coll.products limit: 8 -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="artist-profile__quote">
+    <div class="container">
+      <blockquote>
+        <p>"{{ section.settings.quote | default: 'Every piece I ink is a collaboration with the person wearing it. Sullen lets me bring that same energy to fabric.' }}"</p>
+        <cite>— {{ name }}</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Artist Profile",
+  "settings": [
+    { "type": "text", "id": "name", "label": "Artist name" },
+    { "type": "image_picker", "id": "cover", "label": "Cover image" },
+    { "type": "image_picker", "id": "avatar", "label": "Avatar" },
+    { "type": "text", "id": "location", "label": "Location" },
+    { "type": "text", "id": "style", "label": "Style" },
+    { "type": "text", "id": "studio", "label": "Studio" },
+    { "type": "text", "id": "years", "label": "Years tattooing" },
+    { "type": "text", "id": "collab_count", "label": "Collab count" },
+    { "type": "url", "id": "ig", "label": "Instagram URL" },
+    { "type": "url", "id": "site", "label": "Personal site" },
+    { "type": "url", "id": "shop", "label": "Shop link" },
+    { "type": "richtext", "id": "bio", "label": "Bio" },
+    { "type": "text", "id": "collection_handle", "label": "Collection handle" },
+    { "type": "text", "id": "quote", "label": "Pull quote" }
+  ],
+  "blocks": [
+    { "type": "work", "name": "Portfolio work", "settings": [{ "type": "image_picker", "id": "image", "label": "Image" }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+{%- comment -%} Announcement bar — rotating messages with gold shimmer {%- endcomment -%}
+<div class="announcement" data-announcement>
+  <span style="opacity:0.6;margin-right:14px;font-family:var(--font-condensed);">◀</span>
+  {% for block in section.blocks %}
+    {% if block.type == 'message' %}
+      <span class="announcement__msg" data-announcement-msg {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>
+    {% endif %}
+  {% endfor %}
+  <span style="opacity:0.6;margin-left:14px;font-family:var(--font-condensed);">▶</span>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "aside",
+  "class": "announcement-section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Message", "default": "FREE U.S. DOM SHIPPING ON ORDERS $99+" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "message", "settings": { "text": "FREE U.S. DOM SHIPPING ON ORDERS $99+" } },
+        { "type": "message", "settings": { "text": "NEW DROPS WEEKLY" } },
+        { "type": "message", "settings": { "text": "JOIN THE COLLECTIVE · EARN SKULL POINTS" } },
+        { "type": "message", "settings": { "text": "25 TO LIFE — ANNIVERSARY CAPSULE LIVE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,77 @@
+<section class="account">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">Account</div>
+      <h1 class="section-head__title">Welcome, {{ customer.first_name | default: customer.email }}</h1>
+    </div>
+    <a href="{{ routes.account_logout_url }}" class="section-head__cta">Sign Out →</a>
+  </div>
+
+  <div class="account__grid">
+    <aside class="account__side">
+      <div class="account__points">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="28" cy="28" r="26.5" stroke="rgba(232,168,0,0.35)" stroke-width="1.5" fill="rgba(232,168,0,0.06)"/>
+          <path d="M28 13c-7.732 0-14 6.268-14 14 0 5.14 2.763 9.635 6.875 12.09V43a1.5 1.5 0 001.5 1.5h11.25a1.5 1.5 0 001.5-1.5v-3.91C39.237 36.635 42 32.14 42 27c0-7.732-6.268-14-14-14z" fill="rgba(232,168,0,0.85)"/>
+          <ellipse cx="22.5" cy="26" rx="3.8" ry="4.2" fill="rgba(8,8,8,0.8)"/>
+          <ellipse cx="33.5" cy="26" rx="3.8" ry="4.2" fill="rgba(8,8,8,0.8)"/>
+          <path d="M25 32h6" stroke="rgba(8,8,8,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M23.5 37v2.5m3.25-2.5v2.5m3.25-2.5v2.5m3.25-2.5v2.5" stroke="rgba(8,8,8,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="product-card__artist">Skull Points</div>
+          <div style="font-family:var(--font-hudson);font-size:36px;color:var(--gold);line-height:1;">{{ customer.orders_count | times: 150 }}</div>
+          <div class="site-footer__meta">{{ customer.orders_count }} orders all-time</div>
+        </div>
+      </div>
+      <nav class="account__nav">
+        <a href="{{ routes.account_url }}" class="is-active">Orders</a>
+        <a href="{{ routes.account_addresses_url }}">Addresses</a>
+        <a href="/pages/the-vault">The Vault</a>
+        <a href="/pages/rewards">Rewards FAQ</a>
+      </nav>
+    </aside>
+
+    <div class="account__main">
+      <h2 class="section-head__title" style="font-size:20px;margin-bottom:18px;">Order History</h2>
+      {% if customer.orders.size > 0 %}
+        <div class="account__orders">
+          <div class="account__orders-head">
+            <span>Order</span><span>Date</span><span>Status</span><span style="text-align:right;">Total</span>
+          </div>
+          {% for order in customer.orders %}
+            <a href="{{ order.customer_url }}" class="account__order">
+              <span class="product-card__title">#{{ order.name }}</span>
+              <span class="site-footer__meta">{{ order.created_at | date: "%b %d, %Y" }}</span>
+              <span class="account__badge account__badge--{{ order.financial_status }}">{{ order.financial_status_label }}</span>
+              <span style="text-align:right;font-family:var(--font-body);color:var(--fg1);">{{ order.total_price | money }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="section-head__sub">No orders yet. <a href="/collections/all" style="color:var(--gold);">Start shopping →</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+.account { max-width:1440px; margin:0 auto; padding:0 32px 80px; }
+.account__grid { display:grid; grid-template-columns:280px 1fr; gap:48px; }
+@media (max-width:800px) { .account__grid { grid-template-columns:1fr; } }
+.account__points { display:flex; gap:16px; align-items:center; padding:20px; border:1px solid var(--gold-dim); border-radius:4px; background:radial-gradient(ellipse at top,rgba(232,168,0,0.08),transparent 70%); margin-bottom:24px; }
+.account__nav { display:flex; flex-direction:column; gap:2px; }
+.account__nav a { font-family:var(--font-display); font-size:12px; letter-spacing:0.22em; text-transform:uppercase; color:var(--fg2); padding:12px 14px; border-radius:4px; }
+.account__nav a:hover { background:var(--bg-elevated); color:var(--fg1); }
+.account__nav a.is-active { background:var(--bg-elevated); color:var(--gold); border-left:2px solid var(--gold); padding-left:12px; }
+.account__orders-head, .account__order { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:16px; padding:14px 16px; align-items:center; }
+.account__orders-head { font-family:var(--font-display); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--fg3); border-bottom:1px solid var(--border); }
+.account__order { border-bottom:1px solid var(--border); color:inherit; }
+.account__order:hover { background:var(--bg-elevated); }
+.account__badge { font-family:var(--font-condensed); font-size:10px; letter-spacing:0.25em; text-transform:uppercase; padding:4px 10px; border-radius:2px; justify-self:start; }
+.account__badge--paid { background:rgba(232,168,0,0.12); color:var(--gold); border:1px solid var(--gold-dim); }
+.account__badge--pending { background:rgba(191,185,169,0.12); color:var(--fg2); border:1px solid var(--border); }
+.account__badge--refunded, .account__badge--voided { background:rgba(217,48,48,0.1); color:var(--crimson); border:1px solid rgba(217,48,48,0.3); }
+</style>
+
+{% schema %}{ "name":"Account", "settings":[] }{% endschema %}

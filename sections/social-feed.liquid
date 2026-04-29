@@ -1,0 +1,63 @@
+{%- comment -%} Instagram / community grid — 3 on mobile, 6 on desktop {%- endcomment -%}
+<section class="social-feed">
+  <div class="container">
+    <div class="social-feed__head">
+      <div>
+        <h2 class="social-feed__title">{{ section.settings.title | default: 'The Community' }}</h2>
+        <p class="social-feed__sub">Tag <span class="gold">@sullenclothing</span> to be featured</p>
+      </div>
+      <a href="{{ section.settings.ig_url | default: 'https://www.instagram.com/sullenclothing/' }}" target="_blank" rel="noopener" class="social-feed__follow">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Follow Us
+      </a>
+    </div>
+
+    <div class="social-feed__grid">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url | default: section.settings.ig_url }}" target="_blank" rel="noopener" class="social-tile">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="Community" loading="lazy">
+            {%- endif -%}
+            <div class="social-tile__hover">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>@sullenclothing</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign placeholders = 'https://cdn.shopify.com/s/files/1/1096/0120/files/MXN08964.webp?v=1769161562,https://cdn.shopify.com/s/files/1/1096/0120/files/MXN05845_953e7b91-7dd7-4266-8c2c-346c34491e00.jpg?v=1764717187,https://cdn.shopify.com/s/files/1/1096/0120/files/DSC04202.jpg?v=1764720036,https://cdn.shopify.com/s/files/1/1096/0120/files/DSC08281.jpg?v=1764716736,https://cdn.shopify.com/s/files/1/1096/0120/files/MXN06534_f6006377-6c15-437a-8715-26be4261f118.jpg?v=1762303144,https://cdn.shopify.com/s/files/1/1096/0120/files/MXN05015.jpg?v=1764720583' | split: ',' -%}
+        {%- for url in placeholders -%}
+          <a href="{{ section.settings.ig_url | default: 'https://www.instagram.com/sullenclothing/' }}" target="_blank" rel="noopener" class="social-tile">
+            <img src="{{ url }}&width=400" alt="Community" loading="lazy">
+            <div class="social-tile__hover">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>@sullenclothing</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Feed",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "The Community" },
+    { "type": "text", "id": "ig_url", "label": "Instagram URL", "default": "https://www.instagram.com/sullenclothing/" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "url", "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Social Feed" }]
+}
+{% endschema %}

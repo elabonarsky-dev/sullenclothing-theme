@@ -1,0 +1,51 @@
+/* ============================================================
+   SULLEN — COLORS & TYPE (Shopify theme build)
+   Fonts are served from the theme's assets/ folder via
+   asset_url; @import is replaced with local @font-face below.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Hudson NY Serif';
+  /* Shopify rewrites this relative URL via assets/ */
+  src: url('hudson_ny_serif-webfont.woff2') format('woff2'),
+       url('hudson_ny_serif-webfont.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink:#0d0d0d; --ink-deep:#050505; --charcoal:#1f1f1f; --smoke:#8c8c8c;
+  --bone:#ece6d6; --border:#2e2e2e;
+  --gold:#e8a800; --gold-light:#f2c94c; --gold-dim:#8e6a1f; --gold-glow:rgba(232,168,0,0.15);
+  --crimson:#d93030;
+  --bg:var(--ink); --bg-elevated:#141414; --card:var(--charcoal);
+  --fg1:var(--bone); --fg2:#bfb9a9; --fg3:var(--smoke); --fg-inverse:var(--ink);
+  --primary:var(--gold); --primary-fg:var(--ink); --accent:var(--gold);
+  --destructive:var(--crimson); --ring:var(--gold);
+  --radius-sm:2px; --radius:4px; --radius-md:6px; --radius-lg:8px; --radius-pill:9999px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.4);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.7);
+  --glow-gold:0 0 30px rgba(232,168,0,0.15);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+  --gradient-gold-text:linear-gradient(135deg,#e8a800 0%,#ffd97a 50%,#e8a800 100%);
+  --gradient-card:linear-gradient(145deg,#1f1f1f 0%,#0d0d0d 100%);
+  --font-hudson:'Hudson NY Serif','Cinzel',Georgia,serif;
+  --font-display:'Oswald','Helvetica Neue',sans-serif;
+  --font-body:'Barlow','Helvetica Neue',system-ui,sans-serif;
+  --font-condensed:'Barlow Condensed','Oswald',sans-serif;
+  --tracking-wide:0.08em; --tracking-wider:0.15em; --tracking-widest:0.25em; --tracking-mega:0.5em;
+}
+
+body { font-family:var(--font-body); color:var(--fg1); background:var(--bg); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+h1,.h1 { font-family:var(--font-hudson); font-size:clamp(48px,7vw,96px); line-height:0.9; letter-spacing:var(--tracking-wide); text-transform:uppercase; color:var(--fg1); margin:0; font-weight:400; }
+h2,.h2 { font-family:var(--font-display); font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:var(--tracking-wider); text-transform:uppercase; font-weight:500; color:var(--fg1); margin:0; }
+h3,.h3 { font-family:var(--font-display); font-size:clamp(20px,2vw,28px); letter-spacing:var(--tracking-wider); text-transform:uppercase; font-weight:500; color:var(--fg1); margin:0; }
+h4,.h4 { font-family:var(--font-display); font-size:14px; letter-spacing:var(--tracking-wider); text-transform:uppercase; font-weight:500; color:var(--fg1); margin:0; }
+p { font-family:var(--font-body); font-size:15px; line-height:1.6; color:var(--fg2); margin:0; }
+a { color:inherit; text-decoration:none; transition:color .2s ease; }
+a:hover { color:var(--gold); }
+::selection { background:var(--gold); color:var(--ink); }

@@ -1,0 +1,12 @@
+{%- comment -%} 404 page {%- endcomment -%}
+<section style="max-width:720px;margin:0 auto;padding:120px 32px;text-align:center;">
+  <div class="hero__eyebrow" style="color:var(--gold);margin-bottom:18px;">Error · 404</div>
+  <h1 style="font-size:clamp(72px,10vw,160px);margin-bottom:18px;">Not Found</h1>
+  <p class="section-head__sub" style="margin:0 auto 28px;">This page got inked over. Try the homepage or search the archive.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="/" class="btn btn--primary">Back Home</a>
+    <a href="{{ routes.search_url }}" class="btn btn--outline">Search</a>
+  </div>
+</section>
+
+{% schema %}{ "name": "404", "settings": [] }{% endschema %}

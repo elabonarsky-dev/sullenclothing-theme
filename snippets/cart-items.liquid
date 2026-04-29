@@ -1,0 +1,27 @@
+{%- comment -%} Minimal cart items render for the drawer body {%- endcomment -%}
+{% if cart.item_count == 0 %}
+  <div style="text-align:center;padding:80px 20px;color:var(--fg3);">
+    <div style="font-family:var(--font-hudson);font-size:48px;color:rgba(232,168,0,0.25);margin-bottom:16px;letter-spacing:0.05em;">☠</div>
+    <div style="font-family:var(--font-display);font-size:12px;letter-spacing:0.3em;text-transform:uppercase;">Cart is empty</div>
+    <p style="font-size:13px;margin-top:12px;">Drop something in — new flash weekly.</p>
+  </div>
+{% else %}
+  {% for item in cart.items %}
+    <div style="display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);align-items:center;">
+      <a href="{{ item.url }}">{% if item.image %}<img src="{{ item.image | image_url: width: 128 }}" width="64" height="84" style="object-fit:cover;border-radius:4px;border:1px solid var(--border);" alt="">{% endif %}</a>
+      <div>
+        <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--fg3);">{{ item.vendor }}</div>
+        <div style="font-family:var(--font-display);font-size:13px;letter-spacing:0.15em;text-transform:uppercase;color:var(--fg1);margin-top:2px;">{{ item.product.title }}</div>
+        <div style="font-family:var(--font-body);font-size:12px;color:var(--fg3);margin-top:4px;">Qty {{ item.quantity }}{% if item.variant.title != 'Default Title' %} · {{ item.variant.title }}{% endif %}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:var(--font-body);font-size:14px;color:var(--fg1);">{{ item.final_line_price | money }}</div>
+      </div>
+    </div>
+  {% endfor %}
+  <div style="display:flex;justify-content:space-between;margin-top:16px;">
+    <span style="font-family:var(--font-display);font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--fg2);">Subtotal</span>
+    <span style="font-family:var(--font-body);font-size:18px;color:var(--fg1);">{{ cart.total_price | money }}</span>
+  </div>
+  <div style="font-family:var(--font-condensed);font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:14px;text-align:center;">+ earn {{ cart.total_price | divided_by: 10 }} skull points ☠</div>
+{% endif %}

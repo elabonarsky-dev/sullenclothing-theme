@@ -1,0 +1,71 @@
+{%- comment -%} Reviews carousel with auto-scrolling marquee {%- endcomment -%}
+<section class="reviews-marquee">
+  <div class="container reviews-marquee__head">
+    <div class="stars stars--lg">
+      {% for i in (1..5) %}<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endfor %}
+    </div>
+    <p class="reviews-marquee__meta">{{ section.settings.rating | default: '4.9' }} out of 5 · Based on {{ section.settings.count | default: '960+' }} reviews</p>
+    <h2 class="reviews-marquee__title">{{ section.settings.title | default: 'What Our Customers Say' }}</h2>
+  </div>
+
+  <div class="reviews-marquee__track-wrap">
+    <div class="reviews-marquee__fade reviews-marquee__fade--l"></div>
+    <div class="reviews-marquee__fade reviews-marquee__fade--r"></div>
+    <div class="reviews-marquee__track">
+      {%- assign review_set = section.blocks -%}
+      {%- for pass in (1..2) -%}
+        {%- for block in review_set -%}
+          <article class="review-card">
+            <div class="stars">
+              {% assign r = block.settings.rating | default: 5 %}
+              {% for i in (1..5) %}{% if i <= r %}<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endif %}{% endfor %}
+            </div>
+            <p class="review-card__body">"{{ block.settings.body }}"</p>
+            <div class="review-card__foot">
+              <span class="review-card__name">{{ block.settings.name }}</span>
+              {%- if block.settings.product != blank -%}<span class="review-card__product">{{ block.settings.product }}</span>{%- endif -%}
+            </div>
+          </article>
+        {%- else -%}
+          {%- assign fallback_reviews = 'Mike T.|Best fitting tees I have ever owned. The premium fabric is on another level.|Badge of Honor Premium Tee|5,Carlos R.|Sullen is the only brand that truly represents tattoo culture. Quality is insane.|Reaper Premium Tee|5,Jason L.|The Artist Series print detail is museum-quality. Absolutely worth it.|Artist Series Collection|5,Sarah K.|Got my husband the 1-Ton oversized tee and he will not wear anything else now.|1-Ton Oversized Tee|5,Derek M.|Shipping was fast and customer service was incredible. Lifelong customer now.|Timeless Collection|5,Amanda P.|The flannel quality is unreal. Heavy weight, beautiful print. 10/10.|Sullen Flannel|5,Tyler W.|Been buying Sullen for years. Every drop gets better and better.|Cherubs Capsule|5,Rachel D.|Finally a brand that gets both art and fit right for women.|Women Collection|4' | split: ',' -%}
+          {%- for row in fallback_reviews -%}
+            {%- assign p = row | split: '|' -%}
+            {%- assign star_count = p[3] | plus: 0 -%}
+            <article class="review-card">
+              <div class="stars">{% for i in (1..5) %}{% if forloop.index < star_count %}<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% else %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>{% endif %}{% endfor %}</div>
+              <p class="review-card__body">"{{ p[1] }}"</p>
+              <div class="review-card__foot">
+                <span class="review-card__name">{{ p[0] }}</span>
+                <span class="review-card__product">{{ p[2] }}</span>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews Marquee",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "What Our Customers Say" },
+    { "type": "text", "id": "rating", "label": "Aggregate rating", "default": "4.9" },
+    { "type": "text", "id": "count", "label": "Review count", "default": "960+" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Reviewer name" },
+        { "type": "textarea", "id": "body", "label": "Review text" },
+        { "type": "text", "id": "product", "label": "Product" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews Marquee" }]
+}
+{% endschema %}

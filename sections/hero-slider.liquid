@@ -1,0 +1,100 @@
+{%- comment -%} Editorial hero slider — bottom-left label + title, arrows, pill dots with progress fill {%- endcomment -%}
+<section class="hero-slider" data-hero data-autoplay="{{ section.settings.autoplay | default: 6500 }}">
+  <div class="hero-slides">
+    {%- for block in section.blocks -%}
+      {%- assign bg_image = block.settings.image -%}
+      {%- assign mobile_image = block.settings.mobile_image -%}
+      <div class="hero-slide {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}">
+        {%- if bg_image != blank -%}
+          <img class="hero-bg hero-bg--desktop"
+               src="{{ bg_image | image_url: width: 2400 }}"
+               srcset="{{ bg_image | image_url: width: 1200 }} 1200w, {{ bg_image | image_url: width: 1800 }} 1800w, {{ bg_image | image_url: width: 2400 }} 2400w"
+               sizes="100vw"
+               alt="{{ block.settings.title | default: block.settings.label | escape }}"
+               loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          <img class="hero-bg hero-bg--mobile"
+               src="{{ mobile_image | default: bg_image | image_url: width: 900 }}"
+               alt=""
+               loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+        {%- else -%}
+          <div class="hero-bg hero-bg--placeholder" style="background:{{ block.settings.bg_css | default: 'linear-gradient(135deg,#1a1a1a,#0a0a0a)' }}"></div>
+        {%- endif -%}
+        <div class="hero-grad-bottom"></div>
+        <div class="hero-grad-left"></div>
+        <div class="hero-content">
+          {%- if block.settings.label != blank -%}
+            <p class="hero-label">{{ block.settings.label }}</p>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h2 class="hero-title">{{ block.settings.title }}</h2>
+          {%- endif -%}
+          {%- if block.settings.cta_url != blank -%}
+            <a href="{{ block.settings.cta_url }}" class="hero-cta">{{ block.settings.cta_label | default: 'Shop Now' }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      {%- comment -%} 5-slide Lovable fallback {%- endcomment -%}
+      {%- assign fallbacks = 'Lasty Tattooer|Artist Series|/collections/artist-series|https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-LASTY-TATTOOER.jpg?v=1773697393,,Zach Goldin|Artist Series|/collections/artist-series|https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-ZACH-GOLDIN.jpg?v=1773091548,,Secrete Angel|Artist Series|/collections/new-releases|https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-SECRETE-ANGEL_058ed381-5d9f-46d0-9aeb-450466356528.jpg?v=1771957332,,|Cherubs Capsule|/collections/cherubs-capsule|https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-CHERUBs.jpg?v=1771453523,,Artist Series Bundle|March Artist Series|/collections/artist-series|https://cdn.shopify.com/s/files/1/1096/0120/files/web-BANNER-CHERUBs.jpg?v=1771453523' | split: ',,' -%}
+      {%- for row in fallbacks -%}
+        {%- assign parts = row | split: '|' -%}
+        <div class="hero-slide {% if forloop.first %}is-active{% endif %}" data-slide="{{ forloop.index0 }}">
+          <img class="hero-bg hero-bg--desktop" src="{{ parts[3] }}" alt="{{ parts[0] }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          <img class="hero-bg hero-bg--mobile" src="{{ parts[3] }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+          <div class="hero-grad-bottom"></div>
+          <div class="hero-grad-left"></div>
+          <div class="hero-content">
+            <p class="hero-label">{{ parts[1] }}</p>
+            {% if parts[0] != blank %}<h2 class="hero-title">{{ parts[0] }}</h2>{% endif %}
+            <a href="{{ parts[2] }}" class="hero-cta">Shop Now</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+
+  <button class="hero-arrow hero-arrow--prev" aria-label="Previous slide" data-hero-prev>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-arrow hero-arrow--next" aria-label="Next slide" data-hero-next>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <div class="hero-dots">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <button class="hero-dot {% if forloop.first %}is-active{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"><span class="hero-dot-fill"></span></button>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..5) -%}
+        <button class="hero-dot {% if forloop.first %}is-active{% endif %}" data-dot="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"><span class="hero-dot-fill"></span></button>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "settings": [
+    { "type": "range", "id": "autoplay", "label": "Autoplay (ms)", "min": 3000, "max": 9500, "step": 500, "default": 6500 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image (desktop)" },
+        { "type": "image_picker", "id": "mobile_image", "label": "Background image (mobile)" },
+        { "type": "text", "id": "label", "label": "Eyebrow label", "default": "Artist Series" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop Now" },
+        { "type": "url", "id": "cta_url", "label": "CTA URL" },
+        { "type": "text", "id": "bg_css", "label": "Fallback background CSS (no image)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero Slider", "blocks": [{"type":"slide"},{"type":"slide"},{"type":"slide"}] }],
+  "max_blocks": 8
+}
+{% endschema %}

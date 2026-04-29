@@ -1,0 +1,55 @@
+{%- comment -%} Tabbed product row: Best Sellers / 1 Ton / Premium / Standard {%- endcomment -%}
+<section class="tabbed-collections">
+  <div class="container">
+    <div class="tabs" role="tablist">
+      {%- for block in section.blocks -%}
+        <button class="tab {% if forloop.first %}is-active{% endif %}" role="tab" data-tab="{{ forloop.index0 }}">{{ block.settings.label }}</button>
+      {%- endfor -%}
+    </div>
+
+    <div class="tabpanels">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.handle] -%}
+        <div class="tabpanel {% if forloop.first %}is-active{% endif %}" data-panel="{{ forloop.index0 }}">
+          <div class="tabpanel__scroll">
+            {%- if collection != blank and collection.products.size > 0 -%}
+              {%- for product in collection.products limit: 12 -%}
+                {% render 'product-card', product: product, card_variant: 'tabbed' %}
+              {%- endfor -%}
+            {%- else -%}
+              <p class="tabpanel__empty">No products in <strong>{{ block.settings.handle }}</strong> yet. Create this collection in Shopify admin.</p>
+            {%- endif -%}
+          </div>
+          <div class="tabpanel__viewall">
+            <a href="/collections/{{ block.settings.handle }}">View All <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tabbed Collections",
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label" },
+        { "type": "text", "id": "handle", "label": "Collection handle" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Tabbed Collections",
+    "blocks": [
+      { "type": "tab", "settings": { "label": "Best Sellers", "handle": "best-sellers" } },
+      { "type": "tab", "settings": { "label": "1 Ton Tees", "handle": "1-ton-tees" } },
+      { "type": "tab", "settings": { "label": "Premium Tees", "handle": "premium" } },
+      { "type": "tab", "settings": { "label": "Standard Tees", "handle": "standard-tees" } }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- comment -%} Join the Collective — email + phone signup {%- endcomment -%}
+<section class="newsletter">
+  {%- if section.settings.bg_image != blank -%}
+    <img class="newsletter__bg" src="{{ section.settings.bg_image | image_url: width: 2000 }}" alt="">
+  {%- else -%}
+    <div class="newsletter__bg newsletter__bg--default"></div>
+  {%- endif -%}
+  <div class="newsletter__overlay"></div>
+  <div class="container newsletter__inner">
+    <h3 class="newsletter__title">{{ section.settings.title | default: 'Join the Collective' }}</h3>
+    <p class="newsletter__body">
+      {{
+        section.settings.body
+        | default: 'Save 15% on your first order. Get exclusive drops, artist features & early access delivered to your inbox and phone.'
+      }}
+    </p>
+    {% form 'customer', class: 'newsletter__form' %}
+      {%- if form.errors -%}
+        <div class="newsletter__errors">
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter__row">
+        <input type="email" name="contact[email]" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </div>
+      <input
+        type="tel"
+        name="contact[phone]"
+        placeholder="Phone number (optional — for texts)"
+        class="newsletter__phone"
+      >
+      <p class="newsletter__fine">
+        By subscribing, you agree to receive marketing texts. Msg & data rates may apply. Reply STOP to opt out.
+      </p>
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter__success">Welcome to the Family · S.A.C</p>
+      {%- endif -%}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Join the Collective" },
+    { "type": "textarea", "id": "body", "label": "Body copy" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

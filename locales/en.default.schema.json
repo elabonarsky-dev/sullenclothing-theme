@@ -1,0 +1,20 @@
+{
+  "general": {
+    "meta": {
+      "colors": {
+        "accent_1": "Gold accent",
+        "accent_2": "Bone foreground"
+      }
+    }
+  },
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "color_gold": { "label": "Gold accent" },
+        "color_ink":  { "label": "Ink (background)" },
+        "color_bone": { "label": "Bone (foreground)" }
+      }
+    }
+  }
+}

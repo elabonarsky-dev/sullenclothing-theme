@@ -1,0 +1,91 @@
+{%- comment -%}
+  Artist profile — rendered from a metaobject of type "artist".
+  URL: /artists/{handle}
+  Expected fields on the metaobject:
+    - name (single_line_text)       required
+    - bio (rich_text)               optional
+    - portrait (file_reference, image)
+    - cover_image (file_reference, image)
+    - location (single_line_text)
+    - style (single_line_text)      we use a free-text field but a list metaobject would be cleaner
+    - years_tattooing (number)
+    - studio (single_line_text)
+    - instagram (url)
+    - website (url)
+    - capsule_products (list.product_reference)
+    - featured (boolean)
+{%- endcomment -%}
+
+{%- assign m = metaobject -%}
+{%- assign m_name = m.name.value | default: m.system.handle -%}
+{%- assign m_style = m.style.value | default: 'Custom' -%}
+{%- assign m_location = m.location.value -%}
+
+<section class="artist-profile" data-screen-label="artist-profile">
+  <div class="artist-profile__hero">
+    {%- if m.cover_image.value != blank -%}
+      <img class="artist-profile__cover" src="{{ m.cover_image.value | image_url: width: 2400 }}" alt="">
+    {%- elsif m.portrait.value != blank -%}
+      <img class="artist-profile__cover" src="{{ m.portrait.value | image_url: width: 2400 }}" alt="">
+    {%- else -%}
+      <div class="artist-profile__cover artist-profile__cover--placeholder"></div>
+    {%- endif -%}
+    <div class="artist-profile__scrim"></div>
+    <div class="container artist-profile__hero-inner">
+      <a href="/pages/artists" class="artist-profile__back">← All Artists</a>
+      <div class="artist-profile__id">
+        <div class="artist-profile__avatar">
+          {%- if m.portrait.value != blank -%}
+            <img src="{{ m.portrait.value | image_url: width: 300 }}" alt="{{ m_name | escape }}">
+          {%- else -%}
+            <span class="artist-profile__initials">{{ m_name | slice: 0, 1 }}</span>
+          {%- endif -%}
+        </div>
+        <div>
+          <p class="artist-profile__eyebrow">{{ m_style }}{% if m_location != blank %} · {{ m_location }}{% endif %}</p>
+          <h1 class="artist-profile__title">{{ m_name }}</h1>
+          <div class="artist-profile__social">
+            {%- if m.instagram.value != blank -%}<a href="{{ m.instagram.value }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+            {%- if m.website.value != blank -%}<a href="{{ m.website.value }}" target="_blank" rel="noopener">Website</a>{%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container artist-profile__body">
+    <div class="artist-profile__bio">
+      <h2>About</h2>
+      <div class="rte">
+        {%- if m.bio.value != blank -%}
+          {{ m.bio | metafield_tag }}
+        {%- else -%}
+          <p>Bio coming soon.</p>
+        {%- endif -%}
+      </div>
+      <dl class="artist-profile__meta">
+        {%- if m.years_tattooing.value != blank -%}<div><dt>Years Tattooing</dt><dd>{{ m.years_tattooing.value }}</dd></div>{%- endif -%}
+        <div><dt>Style</dt><dd>{{ m_style }}</dd></div>
+        {%- if m.studio.value != blank -%}<div><dt>Studio</dt><dd>{{ m.studio.value }}</dd></div>{%- endif -%}
+        {%- if m.location.value != blank -%}<div><dt>Location</dt><dd>{{ m.location.value }}</dd></div>{%- endif -%}
+      </dl>
+    </div>
+  </div>
+
+  {%- if m.capsule_products.value != blank and m.capsule_products.value.size > 0 -%}
+    <div class="container artist-profile__shop">
+      <div class="artist-profile__shop-head">
+        <h2>Shop the Capsule</h2>
+      </div>
+      <div class="artist-profile__shop-grid">
+        {%- for product in m.capsule_products.value -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Artist Profile", "tag": "section", "settings": [] }
+{% endschema %}

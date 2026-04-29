@@ -1,0 +1,28 @@
+<section style="max-width:1440px;margin:0 auto;padding:0 32px 80px;">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">All</div>
+      <h1 class="section-head__title">Collections</h1>
+    </div>
+  </div>
+  <div class="product-grid">
+    {% for collection in collections %}
+      <a href="{{ collection.url }}" class="product-card">
+        <div class="product-card__media">
+          {% if collection.image %}
+            <img src="{{ collection.image | image_url: width: 600 }}" class="product-card__img" alt="">
+          {% elsif collection.products.first.featured_image %}
+            <img src="{{ collection.products.first.featured_image | image_url: width: 600 }}" class="product-card__img" alt="">
+          {% else %}
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-hudson);font-size:32px;color:rgba(236,230,214,0.15);text-transform:uppercase;text-align:center;padding:20px;">{{ collection.title }}</div>
+          {% endif %}
+          <div class="product-card__scrim"><span class="product-card__options">Explore →</span></div>
+        </div>
+        <div class="product-card__meta">
+          <span class="product-card__artist">Collection · {{ collection.products_count }}</span>
+          <span class="product-card__title">{{ collection.title }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

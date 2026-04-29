@@ -1,0 +1,39 @@
+{%- comment -%} Full-bleed editorial banner — Vault / Artist Series crossover {%- endcomment -%}
+<section class="vault-banner">
+  {%- if section.settings.bg_image != blank -%}
+    <img class="vault-banner__bg" src="{{ section.settings.bg_image | image_url: width: 2400 }}" alt="">
+  {%- else -%}
+    <div class="vault-banner__bg vault-banner__bg--default"></div>
+  {%- endif -%}
+  <div class="vault-banner__scrim"></div>
+  <div class="container vault-banner__inner">
+    {%- if section.settings.eyebrow != blank -%}<p class="vault-banner__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h2 class="vault-banner__title">{{ section.settings.title | default: 'The Vault' }}</h2>
+    {%- if section.settings.body != blank -%}<p class="vault-banner__body">{{ section.settings.body }}</p>{%- endif -%}
+    <div class="vault-banner__ctas">
+      {%- if section.settings.cta1_url != blank -%}
+        <a href="{{ section.settings.cta1_url }}" class="btn btn--gold">{{ section.settings.cta1_label | default: 'Enter the Vault' }}</a>
+      {%- endif -%}
+      {%- if section.settings.cta2_url != blank -%}
+        <a href="{{ section.settings.cta2_url }}" class="btn btn--outline">{{ section.settings.cta2_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vault Banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Members Only" },
+    { "type": "text", "id": "title", "label": "Title", "default": "The Vault" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Archival releases, 1-of-1s, and never-restocked drops. Unlock at 500 points." },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image" },
+    { "type": "text", "id": "cta1_label", "label": "Primary CTA label", "default": "Enter the Vault" },
+    { "type": "url", "id": "cta1_url", "label": "Primary CTA URL" },
+    { "type": "text", "id": "cta2_label", "label": "Secondary CTA label" },
+    { "type": "url", "id": "cta2_url", "label": "Secondary CTA URL" }
+  ],
+  "presets": [{ "name": "Vault Banner" }]
+}
+{% endschema %}

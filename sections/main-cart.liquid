@@ -1,0 +1,88 @@
+{%- comment -%} Full cart page {%- endcomment -%}
+<section class="cart-page">
+  <div class="section-head">
+    <div>
+      <div class="section-head__eyebrow">Your Cart</div>
+      <h1 class="section-head__title">Review & Checkout</h1>
+    </div>
+    <div class="site-footer__meta">{{ cart.item_count }} items</div>
+  </div>
+
+  {% if cart.item_count == 0 %}
+    <div class="cart-page__empty">
+      <div class="cart-page__empty-mark">☠</div>
+      <div style="font-family:var(--font-display);font-size:14px;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:8px;">Cart is empty</div>
+      <p>No ink in the bag. Start with a capsule.</p>
+      <a href="/collections/all" class="btn btn--primary" style="margin-top:22px;">Shop New Drops →</a>
+    </div>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-page__grid">
+      <div class="cart-page__lines">
+        <div class="cart-page__head">
+          <span>Product</span><span>Qty</span><span style="text-align:right;">Total</span>
+        </div>
+        {% for item in cart.items %}
+          <div class="cart-page__line">
+            <a href="{{ item.url }}" class="cart-page__media">
+              {% if item.image %}<img src="{{ item.image | image_url: width: 200 }}" alt="" width="84" height="112">{% endif %}
+            </a>
+            <div class="cart-page__info">
+              <div class="product-card__artist">{{ item.vendor }}</div>
+              <a href="{{ item.url }}" class="product-card__title">{{ item.product.title }}</a>
+              {% unless item.variant.title == 'Default Title' %}<div style="font-family:var(--font-body);font-size:13px;color:var(--fg3);margin-top:4px;">{{ item.variant.title }}</div>{% endunless %}
+              <button type="button" class="cart-page__remove" data-cart-remove data-key="{{ item.key }}">Remove</button>
+            </div>
+            <div class="cart-page__qty">
+              <button type="button" data-qty-dec data-key="{{ item.key }}" aria-label="Decrease">−</button>
+              <input type="number" min="0" value="{{ item.quantity }}" data-qty-input data-key="{{ item.key }}" aria-label="Quantity">
+              <button type="button" data-qty-inc data-key="{{ item.key }}" aria-label="Increase">+</button>
+            </div>
+            <div class="cart-page__price">{{ item.final_line_price | money }}</div>
+          </div>
+        {% endfor %}
+      </div>
+      <aside class="cart-page__summary">
+        <div class="cart-page__summary-row"><span>Subtotal</span><span>{{ cart.total_price | money }}</span></div>
+        {% if cart.cart_level_discount_applications != empty %}
+          {% for d in cart.cart_level_discount_applications %}
+            <div class="cart-page__summary-row" style="color:var(--gold);"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>
+          {% endfor %}
+        {% endif %}
+        <div class="cart-page__summary-row" style="color:var(--fg3);font-size:12px;"><span>Shipping</span><span>Calculated at checkout</span></div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0;">
+        <div class="cart-page__summary-row cart-page__summary-row--total"><span>Total</span><span>{{ cart.total_price | money }}</span></div>
+        <div class="cart-page__points">+ earn {{ cart.total_price | divided_by: 10 }} skull points ☠</div>
+        <button type="submit" name="checkout" class="btn btn--primary" style="width:100%;justify-content:center;padding:18px;margin-top:22px;">Checkout →</button>
+        <textarea name="note" rows="2" placeholder="Order note (optional)" class="cart-page__note">{{ cart.note }}</textarea>
+      </aside>
+    </form>
+  {% endif %}
+</section>
+
+<style>
+.cart-page { max-width:1440px; margin:0 auto; padding:0 32px 80px; }
+.cart-page__empty { text-align:center; padding:120px 20px; color:var(--fg3); }
+.cart-page__empty-mark { font-family:var(--font-hudson); font-size:96px; color:rgba(232,168,0,0.2); margin-bottom:18px; }
+.cart-page__grid { display:grid; grid-template-columns:1.6fr 1fr; gap:48px; }
+@media (max-width:900px) { .cart-page__grid { grid-template-columns:1fr; } }
+.cart-page__head { display:grid; grid-template-columns:84px 1fr 130px 120px; gap:20px; font-family:var(--font-display); font-size:11px; letter-spacing:0.3em; text-transform:uppercase; color:var(--fg3); padding:0 0 14px; border-bottom:1px solid var(--border); }
+.cart-page__line { display:grid; grid-template-columns:84px 1fr 130px 120px; gap:20px; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); }
+.cart-page__media img { width:84px; height:112px; object-fit:cover; border:1px solid var(--border); border-radius:2px; }
+.cart-page__remove { background:transparent; border:0; color:var(--fg3); font-family:var(--font-condensed); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; padding:0; margin-top:10px; text-decoration:underline; }
+.cart-page__remove:hover { color:var(--crimson); }
+.cart-page__qty { display:inline-flex; border:1px solid var(--border); border-radius:4px; width:120px; }
+.cart-page__qty button { background:transparent; border:0; color:var(--fg1); width:36px; height:40px; cursor:pointer; font-size:18px; }
+.cart-page__qty input { background:transparent; border:0; color:var(--fg1); width:48px; text-align:center; font-family:var(--font-body); }
+.cart-page__qty input::-webkit-outer-spin-button, .cart-page__qty input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+.cart-page__price { font-family:var(--font-body); font-size:15px; color:var(--fg1); text-align:right; }
+.cart-page__summary { background:var(--bg-elevated); border:1px solid var(--border); border-radius:4px; padding:28px; align-self:start; position:sticky; top:140px; }
+.cart-page__summary-row { display:flex; justify-content:space-between; font-family:var(--font-body); color:var(--fg2); padding:8px 0; font-size:14px; }
+.cart-page__summary-row--total { font-family:var(--font-display); letter-spacing:0.15em; text-transform:uppercase; color:var(--fg1); font-size:18px; }
+.cart-page__points { font-family:var(--font-condensed); font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); text-align:center; margin-top:14px; padding:10px; border:1px dashed var(--gold-dim); border-radius:4px; }
+.cart-page__note { width:100%; margin-top:18px; background:transparent; border:1px solid var(--border); border-radius:4px; padding:10px 12px; color:var(--fg1); font-family:var(--font-body); font-size:13px; resize:vertical; }
+.cart-page__note:focus { outline:0; border-color:var(--gold); }
+</style>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}
